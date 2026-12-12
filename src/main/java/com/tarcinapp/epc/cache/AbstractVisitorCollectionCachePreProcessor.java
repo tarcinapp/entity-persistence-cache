@@ -57,9 +57,9 @@ public abstract class AbstractVisitorCollectionCachePreProcessor implements Proc
         String rawQs        = exchange.getMessage().getHeader(Exchange.HTTP_QUERY, String.class);
         String cacheControl = exchange.getMessage().getHeader("Cache-Control", String.class);
 
-        // ── filter[include] bypass ────────────────────────────────────────────
-        if (cacheService.hasIncludeFilter(rawQs)) {
-            LOG.debugf("vcache bypass (filter[include]) for %s requestId=%s", recordType(), requestId);
+        // ── filter[include] / filter[lookup] bypass ───────────────────────────
+        if (cacheService.hasIncludeFilter(rawQs) || cacheService.hasLookupFilter(rawQs)) {
+            LOG.debugf("vcache bypass (filter[include]/filter[lookup]) for %s requestId=%s", recordType(), requestId);
             exchange.setProperty(VCACHE_SKIP_WRITE_PROPERTY, Boolean.TRUE);
             return;
         }

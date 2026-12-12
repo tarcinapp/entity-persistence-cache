@@ -79,9 +79,9 @@ public abstract class AbstractFindByIdCachePreProcessor implements Processor {
         String cacheControl  = exchange.getMessage().getHeader(
                 "Cache-Control", String.class);
 
-        // ── filter[include] bypass ────────────────────────────────────────────
-        if (cacheService.hasIncludeFilter(rawQs)) {
-            LOG.debugf("findById cache bypass (filter[include]) for %s/%s requestId=%s",
+        // ── filter[include] / filter[lookup] bypass ───────────────────────────
+        if (cacheService.hasIncludeFilter(rawQs) || cacheService.hasLookupFilter(rawQs)) {
+            LOG.debugf("findById cache bypass (filter[include]/filter[lookup]) for %s/%s requestId=%s",
                     recordType(), id, requestId);
             exchange.setProperty(CACHE_SKIP_WRITE_PROPERTY, Boolean.TRUE);
             return;

@@ -252,6 +252,17 @@ public class FindByIdCacheService {
         return lower.contains("filter[include]") || lower.contains("filter%5binclude%5d");
     }
 
+    /**
+     * Returns {@code true} when the query string contains {@code filter[lookup]}
+     * or its percent-encoded form — these requests must bypass the cache because
+     * embedded nested records cannot be invalidated correctly.
+     */
+    public boolean hasLookupFilter(String rawQueryString) {
+        if (rawQueryString == null || rawQueryString.isBlank()) return false;
+        String lower = rawQueryString.toLowerCase();
+        return lower.contains("filter[lookup]") || lower.contains("filter%5blookup%5d");
+    }
+
     // ── TTL resolution ────────────────────────────────────────────────────────
 
     /**
