@@ -242,25 +242,27 @@ public class FindByIdCacheService {
     }
 
     /**
-     * Returns {@code true} when the query string contains {@code filter[include]}
-     * or its percent-encoded form — these requests must bypass the cache because
-     * embedded nested records cannot be invalidated correctly.
+     * Returns {@code true} when the query string contains {@code filter[include]},
+     * simplified {@code include=}, or their percent-encoded forms — these requests
+     * must bypass the cache because embedded nested records cannot be invalidated correctly.
      */
     public boolean hasIncludeFilter(String rawQueryString) {
         if (rawQueryString == null || rawQueryString.isBlank()) return false;
         String lower = rawQueryString.toLowerCase();
-        return lower.contains("filter[include]") || lower.contains("filter%5binclude%5d");
+        return lower.contains("filter[include]") || lower.contains("filter%5binclude%5d")
+                || lower.contains("include=") || lower.contains("include%3d");
     }
 
     /**
-     * Returns {@code true} when the query string contains {@code filter[lookup]}
-     * or its percent-encoded form — these requests must bypass the cache because
-     * embedded nested records cannot be invalidated correctly.
+     * Returns {@code true} when the query string contains {@code filter[lookup]},
+     * simplified {@code lookup=}, or their percent-encoded forms — these requests
+     * must bypass the cache because embedded nested records cannot be invalidated correctly.
      */
     public boolean hasLookupFilter(String rawQueryString) {
         if (rawQueryString == null || rawQueryString.isBlank()) return false;
         String lower = rawQueryString.toLowerCase();
-        return lower.contains("filter[lookup]") || lower.contains("filter%5blookup%5d");
+        return lower.contains("filter[lookup]") || lower.contains("filter%5blookup%5d")
+                || lower.contains("lookup=") || lower.contains("lookup%3d");
     }
 
     // ── TTL resolution ────────────────────────────────────────────────────────

@@ -155,23 +155,27 @@ public class VisitorCollectionCacheService {
     }
 
     /**
-     * Returns {@code true} when the query string contains {@code filter[include]}
-     * or its percent-encoded form — these requests bypass the cache entirely.
+     * Returns {@code true} when the query string contains {@code filter[include]},
+     * simplified {@code include=}, or their percent-encoded forms — these requests
+     * bypass the cache entirely.
      */
     public boolean hasIncludeFilter(String rawQueryString) {
         if (rawQueryString == null || rawQueryString.isBlank()) return false;
         String lower = rawQueryString.toLowerCase();
-        return lower.contains("filter[include]") || lower.contains("filter%5binclude%5d");
+        return lower.contains("filter[include]") || lower.contains("filter%5binclude%5d")
+                || lower.contains("include=") || lower.contains("include%3d");
     }
 
     /**
-     * Returns {@code true} when the query string contains {@code filter[lookup]}
-     * or its percent-encoded form — these requests bypass the cache entirely.
+     * Returns {@code true} when the query string contains {@code filter[lookup]},
+     * simplified {@code lookup=}, or their percent-encoded forms — these requests
+     * bypass the cache entirely.
      */
     public boolean hasLookupFilter(String rawQueryString) {
         if (rawQueryString == null || rawQueryString.isBlank()) return false;
         String lower = rawQueryString.toLowerCase();
-        return lower.contains("filter[lookup]") || lower.contains("filter%5blookup%5d");
+        return lower.contains("filter[lookup]") || lower.contains("filter%5blookup%5d")
+                || lower.contains("lookup=") || lower.contains("lookup%3d");
     }
 
     // ── Read ──────────────────────────────────────────────────────────────────
